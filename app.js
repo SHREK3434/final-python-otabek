@@ -1,6 +1,6 @@
 // Paste your values from Supabase. Use ONLY the anon (public) key.
-const SUPABASE_URL = "PASTE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "PASTE_ANON_KEY";
+const SUPABASE_URL = "https://mghodgqgcitdnrxldtmn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_8zzlMr_H_k1-Vb6HGtMp0Q_ZQlWd6wy";
 
 let db, books = [], members = [], loans = [];
 const $ = id => document.getElementById(id);
