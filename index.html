@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Library Tracker</h1>
+    <p>Programming books for our school library</p>
+  </header>
+  <main>
+    <div id="status" role="status">Loading...</div>
+
+    <section>
+      <h2>Borrow a book</h2>
+      <form id="loan-form">
+        <label>Member <select id="loan-member" required></select></label>
+        <label>Book <select id="loan-book" required></select></label>
+        <button>Borrow for 14 days</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Active loans</h2>
+      <ul id="loans"></ul>
+    </section>
+
+    <section>
+      <h2>Books</h2>
+      <label>Search by title or author
+        <input id="search" type="search" placeholder="e.g. Clean">
+      </label>
+      <ul id="books"></ul>
+      <details>
+        <summary>Add a book</summary>
+        <form id="book-form">
+          <label>Title <input id="book-title" required></label>
+          <label>Author <input id="book-author" required></label>
+          <label>Copies <input id="book-copies" type="number" min="1" step="1" value="1" required></label>
+          <button>Add book</button>
+        </form>
+      </details>
+    </section>
+
+    <section>
+      <h2>Members</h2>
+      <ul id="members"></ul>
+      <details>
+        <summary>Add a member</summary>
+        <form id="member-form">
+          <label>Name <input id="member-name" required></label>
+          <button>Add member</button>
+        </form>
+      </details>
+    </section>
+  </main>
+  <footer>Made by Otabek Isakov</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

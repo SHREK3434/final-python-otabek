@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Library Tracker self-tests</title></head>
+<body style="font-family:sans-serif">
+<h1>Self-tests for logic.js</h1>
+<ul id="out"></ul>
+<script src="logic.js"></script>
+<script>
+function test(name, condition) {
+  const li = document.createElement("li");
+  li.textContent = (condition ? "PASS: " : "FAIL: ") + name;
+  li.style.color = condition ? "green" : "red";
+  document.getElementById("out").appendChild(li);
+}
+const today = "2026-12-17";
+const book = { id: 1, title: "Clean Code", author: "Robert Martin", copies: 1 };
+const member = { id: 1, name: "Ali" };
+const loan = (due, extra = {}) =>
+  ({ book_id: 2, member_id: 1, due_on: due, returned_on: null, paid: 0, ...extra });
+
+test("1. Due date is 14 days after borrowing", dueDate("2026-12-17") === "2026-12-31");
+test("2. Max 3 loans per member",
+  !canBorrow(member, book, [loan("2026-12-30"), loan("2026-12-30"), loan("2026-12-30")], today).ok);
+test("3. No loan without a free copy",
+  !canBorrow(member, book, [loan("2026-12-30", { book_id: 1, member_id: 2 })], today).ok);
+test("4. Fine is 10 per late day", loanFine(loan("2026-12-14"), today) === 30);
+test("5. Blocked over 50, allowed at exactly 50",
+  !canBorrow(member, book, [loan("2026-12-11")], today).ok &&
+  canBorrow(member, book, [loan("2026-12-12")], today).ok);
+</script>
+</body>
+</html>
